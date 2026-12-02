@@ -20,20 +20,20 @@ const parts = [
     icon: 'split',
     title: 'Splits Amazon charges into the items I bought',
     line: 'My card shows one Amazon total. The pipeline shows the serum, the cable and the lamp.',
-    more: 'Amazon’s order history export is matched to card charges by date and amount, the charge is shared out across the items, and returned items are taken off. Amazon renamed its export columns partway through, so staging reads both versions.',
+    more: 'Amazon’s order history export is matched to card charges by date and amount, the charge is shared out across the items, and returned items are taken off. Amazon renamed its export columns partway through, so staging reads both versions. The export can be uploaded right from the dashboard: the browser keeps only the columns budgeting needs and shows what it’s leaving out before anything is sent, and the server rejects address and payment columns as a second check.',
     tools: 'dbt, SQL',
   },
   {
     icon: 'tag',
-    title: 'Sorts every transaction into a category',
+    title: 'Sorts and tags every transaction',
     line: 'Rules do most of the work, and I can fix anything right from the dashboard.',
-    more: 'Categories come from pattern rules kept in version control, with priorities and one-off overrides. A fix I make on the live dashboard is saved to a small cloud database and merged over the rules on the next build, so it reaches every report. A broken pattern is skipped instead of breaking the build.',
-    tools: 'dbt seeds, Cloudflare D1',
+    more: 'Categories come from pattern rules kept in version control, with priorities and one-off overrides. A fix I make on the live dashboard is saved to a small cloud database and merged over the rules on the next build, so it reaches every report. A broken pattern is skipped instead of breaking the build. Tags work across categories, so a camera lens (shopping) and a photo-walk lunch (dining) can both count toward photography; they’re stored in a bridge table, since one transaction can have several.',
+    tools: 'dbt seeds, Cloudflare D1, Cloudflare Pages Functions',
   },
   {
     icon: 'check',
     title: 'Tests the data before anything is published',
-    line: '95 checks run on every build. If one fails, nothing goes out.',
+    line: '110 checks run on every build. If one fails, nothing goes out.',
     more: 'dbt tests cover uniqueness, missing values, relationships between tables, allowed categories and custom rules like one balance per account per day. The deploy step also refuses to upload unless the site is still behind its login, for both the main address and the preview links.',
     tools: 'dbt tests, Cloudflare Access',
   },
@@ -71,16 +71,16 @@ const aws = [
   { mine: 'Cloudflare Access', what: 'login in front of the site', aws: 'Cognito or IAM Identity Center' },
   { mine: 'GitHub Actions schedule', what: 'runs the pipeline every morning', aws: 'EventBridge Scheduler + a Fargate task' },
   { mine: 'Prefect', what: 'orders the steps, with retries', aws: 'Step Functions or MWAA (Airflow)' },
-  { mine: 'MotherDuck', what: 'the cloud warehouse', aws: 'Redshift Serverless, or Athena over S3' },
+  { mine: 'MotherDuck', what: 'the cloud warehouse (moving to Snowflake, hosted on AWS)', aws: 'Redshift Serverless, or Athena over S3' },
   { mine: 'GitHub secrets', what: 'keys and tokens', aws: 'Secrets Manager' },
 ];
 
 const menu = [
   { group: 'Languages', items: 'Python, SQL, JavaScript' },
-  { group: 'Warehouse', items: 'DuckDB, MotherDuck' },
-  { group: 'Transformation', items: 'dbt models, seeds and tests' },
+  { group: 'Warehouse', items: 'DuckDB, MotherDuck, moving to Snowflake on AWS' },
+  { group: 'Transformation', items: 'dbt models, seeds, tests and macros' },
   { group: 'Orchestration', items: 'Prefect, GitHub Actions' },
-  { group: 'Sources', items: 'SimpleFIN, Amazon order history export' },
+  { group: 'Sources', items: 'SimpleFIN API, Amazon order history export' },
   { group: 'Hosting', items: 'Cloudflare Pages, Functions, D1, Access' },
 ];
 ---
@@ -156,7 +156,7 @@ const menu = [
           <span class="chip">Retirement projections</span>
         </div>
         <p class="flow-note">Category fixes I make on the dashboard are saved to a small cloud database and folded into the next build.</p>
-        <p class="flow-base">Runs every morning on a schedule. If any of the 95 data checks fails, nothing is published.</p>
+        <p class="flow-base">Runs every morning on a schedule. If any of the 110 data checks fails, nothing is published.</p>
       </div>
 
       <div class="roles">
@@ -230,6 +230,7 @@ const menu = [
       <h2>Decisions worth explaining</h2>
       <ul>
         <li><strong>DuckDB, then MotherDuck.</strong> A personal dataset is megabytes. DuckDB ran it locally for free while I built, and MotherDuck hosts the same database in the cloud without rewriting a single dbt model.</li>
+        <li><strong>Next, Snowflake on AWS.</strong> Snowflake is the warehouse most data engineering jobs ask for, and this is the project I run every day. Rather than fork the code, each SQL difference between DuckDB and Snowflake lives in a small dbt macro, so the same models build on both and all 110 tests still pass locally for free. To keep it at about a dollar a month, the daily load and build share one short warehouse wake-up, and a spending cap suspends it if anything goes wrong.</li>
         <li><strong>ELT instead of ETL.</strong> Raw data is kept as sent, so a parsing fix replays over all of history without calling the banks again, which matters when the source only allows about 24 requests a day.</li>
         <li><strong>Rule fixes in a database, not a code change.</strong> Fixing a category from my phone shouldn’t need a commit. Edits are stored in Cloudflare D1, applied on screen right away, and merged over the version-controlled rules at build time.</li>
         <li><strong>A check before every deploy.</strong> The upload step confirms the site is still behind its login, including preview copies, before it publishes real numbers.</li>
@@ -240,7 +241,9 @@ const menu = [
       <ul class="status-list">
         <li><span class="tag tag--done">Done</span> Daily cloud run: SimpleFIN → MotherDuck → dbt (95 tests) → Cloudflare, with a login and a pre-deploy check.</li>
         <li><span class="tag tag--done">Done</span> Itemized Amazon spending, category rules editable from the dashboard, goals, forecasts and retirement projections.</li>
-        <li><span class="tag">Next</span> Notes on transactions, and a monthly budget for each category.</li>
+        <li><span class="tag tag--done">Done</span> Tags for projects and hobbies, and the dbt models made portable between DuckDB and Snowflake.</li>
+        <li><span class="tag">Now</span> Moving the warehouse to Snowflake on AWS, running side by side with MotherDuck before switching. Amazon export uploads move to a private S3 bucket, with separate upload-only and download-only keys.</li>
+        <li><span class="tag">Next</span> Notes on transactions, subscription reminder emails, and a monthly budget for each category.</li>
       </ul>
 
       <h2>Contact</h2>

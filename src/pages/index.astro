@@ -65,13 +65,13 @@ const icons: Record<string, string> = {
 
 const menu = [
   { group: 'Languages', items: 'Python, SQL' },
-  { group: 'Databases', items: 'Oracle ATP & ADW, SQL Server, DuckDB' },
+  { group: 'Databases', items: 'Oracle ATP & ADW, SQL Server, Snowflake, DuckDB & MotherDuck' },
   { group: 'Integration', items: 'Oracle Integration Cloud, REST & GraphQL APIs' },
   { group: 'App building', items: 'Oracle APEX' },
-  { group: 'Scheduling & CI', items: 'GitLab CI, Linux runners, Prefect' },
-  { group: 'Transformation', items: 'SQL views, MERGE / upsert, dbt' },
+  { group: 'Scheduling & CI', items: 'GitLab CI, Linux runners, GitHub Actions, Prefect' },
+  { group: 'Transformation', items: 'SQL views, MERGE / upsert, dbt models, tests and macros' },
   { group: 'Systems', items: 'Shopify, JD Edwards, PolyPM, third-party apps' },
-  { group: 'Cloud & tooling', items: 'OCI Functions, Oracle Resource Scheduler, Git, AI coding tools' },
+  { group: 'Cloud & tooling', items: 'OCI Functions, Oracle Resource Scheduler, Cloudflare (Pages, D1, Access), Git, AI coding tools' },
 ];
 
 const timeline = [
@@ -168,19 +168,20 @@ const timeline = [
           <h3><a href="/budget-pipeline/">Budget Pipeline</a></h3>
           <span class="tag tag--done">Running daily</span>
         </div>
-        <p class="stack">Python · dbt · MotherDuck · Prefect · GitHub Actions · Cloudflare</p>
+        <p class="stack">Python · SQL · dbt · MotherDuck, moving to Snowflake on AWS · Prefect · GitHub Actions · Cloudflare</p>
         <p class="prose">
           Shopping is my most expensive hobby, and I’m Amazon’s best customer. Budgeting apps
           couldn’t tell me what I actually bought there, so I built my own: the cheapest option I could
           find that’s still secure, made for exactly how I spend. Every morning it pulls my bank and card activity,
-          matches Amazon charges to the order history I export from Amazon, tests it all and updates a
-          private dashboard with spending, goals and retirement projections.
+          matches Amazon charges to the order history I export from Amazon, sorts and tags every purchase,
+          runs 110 data checks and updates a private dashboard with spending, goals and retirement projections.
         </p>
         <ul class="why-list prose">
           <li><span class="tag tag--done">I use it daily</span> It replaced my budgeting app. I check it before I buy something, not just when I’m curious.</li>
           <li><span class="tag tag--done">About $15 a year</span> The only paid part is SimpleFIN, the service that connects to my banks ($15 a year). MotherDuck, GitHub Actions and Cloudflare all run on their free plans. That’s less than a typical budgeting app subscription.</li>
           <li><span class="tag tag--done">Itemizes Amazon</span> Every Amazon charge is split into the items in the order, with returns taken off, which budgeting apps don’t do.</li>
           <li><span class="tag tag--done">Built around me</span> Weekly paychecks, card due dates, savings goals without bank rules and retirement plans for different rents.</li>
+          <li><span class="tag tag--done">Tags by hobby</span> A camera lens and a lunch on a photo walk can both count toward photography, so I can see what a hobby really costs.</li>
         </ul>
         <div class="project-links">
           <a class="button" href="/budget-pipeline/">Read the case study</a>
