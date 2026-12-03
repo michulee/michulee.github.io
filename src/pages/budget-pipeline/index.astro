@@ -13,22 +13,22 @@ const parts = [
     icon: 'box',
     title: 'Keeps the raw data exactly as it arrived',
     line: 'Everything lands untouched first, and gets cleaned up afterwards.',
-    more: 'Raw tables hold each bank response and Amazon export exactly as it was sent. If I fix how something is parsed, I rebuild from raw instead of asking the banks again, and history comes along for free. When I moved the warehouse to MotherDuck, only the raw tables had to travel (as Parquet files); everything else was rebuilt from them.',
-    tools: 'DuckDB, MotherDuck, Parquet, SQL',
+    more: 'Raw tables hold each bank response and Amazon export exactly as it was sent. If I fix how something is parsed, I rebuild from raw instead of asking the banks again, and history comes along for free. When I moved the warehouse to Snowflake, only the raw tables had to travel (as Parquet files); everything else was rebuilt from them.',
+    tools: 'Snowflake, DuckDB, Parquet, SQL',
   },
   {
     icon: 'split',
     title: 'Splits Amazon charges into the items I bought',
     line: 'My card shows one Amazon total. The pipeline shows the serum, the cable and the lamp.',
-    more: 'Amazon’s order history export is matched to card charges by date and amount, the charge is shared out across the items, and returned items are taken off. Amazon renamed its export columns partway through, so staging reads both versions. The export can be uploaded right from the dashboard: the browser keeps only the columns budgeting needs and shows what it’s leaving out before anything is sent, and the server rejects address and payment columns as a second check.',
+    more: 'Amazon’s order history export is matched to card charges by date and amount, the charge is shared out across the items, and returned items are taken off. Amazon renamed its export columns partway through, so staging reads both versions. I upload the export from the dashboard to a private S3 bucket, and the browser strips address and payment columns before it’s sent.',
     tools: 'dbt, SQL',
   },
   {
     icon: 'tag',
-    title: 'Sorts and tags every transaction',
+    title: 'Sorts every transaction into a category',
     line: 'Rules do most of the work, and I can fix anything right from the dashboard.',
-    more: 'Categories come from pattern rules kept in version control, with priorities and one-off overrides. A fix I make on the live dashboard is saved to a small cloud database and merged over the rules on the next build, so it reaches every report. A broken pattern is skipped instead of breaking the build. Tags work across categories, so a camera lens (shopping) and a photo-walk lunch (dining) can both count toward photography; they’re stored in a bridge table, since one transaction can have several.',
-    tools: 'dbt seeds, Cloudflare D1, Cloudflare Pages Functions',
+    more: 'Categories come from pattern rules kept in version control, with priorities and one-off overrides. A fix I make on the live dashboard is saved to a small cloud database and merged over the rules on the next build, so it reaches every report. A broken pattern is skipped instead of breaking the build. Tags work across categories, like everything for photography.',
+    tools: 'dbt seeds, Cloudflare D1',
   },
   {
     icon: 'check',
@@ -48,8 +48,8 @@ const parts = [
     icon: 'lock',
     title: 'Keeps my financial data private',
     line: 'The real dashboard sits behind a login, and real numbers never touch the code repository.',
-    more: 'Secrets live in GitHub’s encrypted settings and a local file that isn’t committed. The demo runs the same pipeline on a made-up person generated from a fixed seed, so nothing real is ever public.',
-    tools: 'Cloudflare Access, GitHub secrets',
+    more: 'Secrets live in GitHub’s encrypted settings and a local file that isn’t committed. The demo runs the same pipeline on a made-up person generated from a fixed seed, so nothing real is ever public. Uploads and downloads use separate AWS keys that can each do only one job.',
+    tools: 'Cloudflare Access, GitHub secrets, AWS IAM',
   },
 ];
 
@@ -71,16 +71,17 @@ const aws = [
   { mine: 'Cloudflare Access', what: 'login in front of the site', aws: 'Cognito or IAM Identity Center' },
   { mine: 'GitHub Actions schedule', what: 'runs the pipeline every morning', aws: 'EventBridge Scheduler + a Fargate task' },
   { mine: 'Prefect', what: 'orders the steps, with retries', aws: 'Step Functions or MWAA (Airflow)' },
-  { mine: 'MotherDuck', what: 'the cloud warehouse (moving to Snowflake, hosted on AWS)', aws: 'Redshift Serverless, or Athena over S3' },
+  { mine: 'Snowflake (on AWS)', what: 'the cloud warehouse', aws: 'Redshift Serverless, or Athena over S3' },
   { mine: 'GitHub secrets', what: 'keys and tokens', aws: 'Secrets Manager' },
 ];
 
 const menu = [
   { group: 'Languages', items: 'Python, SQL, JavaScript' },
-  { group: 'Warehouse', items: 'DuckDB, MotherDuck, moving to Snowflake on AWS' },
+  { group: 'Warehouse', items: 'Snowflake, DuckDB' },
   { group: 'Transformation', items: 'dbt models, seeds, tests and macros' },
+  { group: 'Cloud', items: 'AWS S3, IAM' },
   { group: 'Orchestration', items: 'Prefect, GitHub Actions' },
-  { group: 'Sources', items: 'SimpleFIN API, Amazon order history export' },
+  { group: 'Sources', items: 'SimpleFIN, Amazon order history export' },
   { group: 'Hosting', items: 'Cloudflare Pages, Functions, D1, Access' },
 ];
 ---
@@ -118,7 +119,7 @@ const menu = [
         shows every Amazon order as one total, so I couldn’t tell skincare from cables. I wanted to see
         exactly where my money goes, set limits I’d keep, and plan bigger things, like how different rents
         would change when I could retire. So I replaced my budgeting app with a pipeline of my own.
-        It costs about $15 a year: that’s SimpleFIN, the service that connects to my banks. MotherDuck, GitHub Actions and Cloudflare all run on their free plans.
+        It costs about $30 a year: $15 for SimpleFIN, the service that connects to my banks, and about a dollar a month for Snowflake. Everything else runs on free plans.
       </p>
       <p class="prose">
         <strong>Why SimpleFIN is safe to use:</strong> it only reads. It shares balances, transactions and
@@ -137,7 +138,7 @@ const menu = [
         Data is loaded first and transformed inside the warehouse (ELT), the same pattern I use at work.
       </p>
 
-      <div class="flow" role="img" aria-label="Banks, cards and brokerages through SimpleFIN, plus Amazon's order history export, are extracted by Python into a MotherDuck warehouse, where dbt builds raw, staging and mart tables with tests. The tables are exported to a private dashboard on Cloudflare. Category fixes made on the dashboard are saved to Cloudflare D1 and merged into the next build. GitHub Actions runs everything every morning.">
+      <div class="flow" role="img" aria-label="Banks, cards and brokerages through SimpleFIN, plus Amazon's order history export, are extracted by Python into a Snowflake warehouse, where dbt builds raw, staging and mart tables with tests. The tables are exported to a private dashboard on Cloudflare. Category fixes made on the dashboard are saved to Cloudflare D1 and merged into the next build. GitHub Actions runs everything every morning.">
         <div class="flow-group">
           <p class="flow-title">Where the data comes from</p>
           <span class="chip">Banks, cards and brokerages (SimpleFIN)</span>
@@ -146,7 +147,7 @@ const menu = [
         <div class="flow-link"><span>Python extract and load</span></div>
         <div class="flow-hub">
           <strong>Warehouse</strong>
-          <span>MotherDuck: raw → staging → marts, built and tested by dbt</span>
+          <span>Snowflake: raw → staging → marts, built and tested by dbt</span>
         </div>
         <div class="flow-link"><span>Export and build</span></div>
         <div class="flow-group">
@@ -229,21 +230,11 @@ const menu = [
     <div class="prose">
       <h2>Decisions worth explaining</h2>
       <ul>
-        <li><strong>DuckDB, then MotherDuck.</strong> A personal dataset is megabytes. DuckDB ran it locally for free while I built, and MotherDuck hosts the same database in the cloud without rewriting a single dbt model.</li>
-        <li><strong>Next, Snowflake on AWS.</strong> Snowflake is the warehouse most data engineering jobs ask for, and this is the project I run every day. Rather than fork the code, each SQL difference between DuckDB and Snowflake lives in a small dbt macro, so the same models build on both and all 110 tests still pass locally for free. To keep it at about a dollar a month, the daily load and build share one short warehouse wake-up, and a spending cap suspends it if anything goes wrong.</li>
+        <li><strong>DuckDB locally, Snowflake in the cloud.</strong> I build and test on DuckDB for free; the daily run uses Snowflake. Small dbt macros cover the SQL differences, so the same models run on both, and the warehouse wakes for about a minute a day.</li>
         <li><strong>ELT instead of ETL.</strong> Raw data is kept as sent, so a parsing fix replays over all of history without calling the banks again, which matters when the source only allows about 24 requests a day.</li>
         <li><strong>Rule fixes in a database, not a code change.</strong> Fixing a category from my phone shouldn’t need a commit. Edits are stored in Cloudflare D1, applied on screen right away, and merged over the version-controlled rules at build time.</li>
         <li><strong>A check before every deploy.</strong> The upload step confirms the site is still behind its login, including preview copies, before it publishes real numbers.</li>
         <li><strong>Synthetic data first.</strong> A seeded generator produces the same made-up records every run, which made tests and rerun checks repeatable before any real account was connected, and now powers the demo.</li>
-      </ul>
-
-      <h2>Where it stands</h2>
-      <ul class="status-list">
-        <li><span class="tag tag--done">Done</span> Daily cloud run: SimpleFIN → MotherDuck → dbt (95 tests) → Cloudflare, with a login and a pre-deploy check.</li>
-        <li><span class="tag tag--done">Done</span> Itemized Amazon spending, category rules editable from the dashboard, goals, forecasts and retirement projections.</li>
-        <li><span class="tag tag--done">Done</span> Tags for projects and hobbies, and the dbt models made portable between DuckDB and Snowflake.</li>
-        <li><span class="tag">Now</span> Moving the warehouse to Snowflake on AWS, running side by side with MotherDuck before switching. Amazon export uploads move to a private S3 bucket, with separate upload-only and download-only keys.</li>
-        <li><span class="tag">Next</span> Notes on transactions, subscription reminder emails, and a monthly budget for each category.</li>
       </ul>
 
       <h2>Contact</h2>
