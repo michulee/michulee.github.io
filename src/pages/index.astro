@@ -1,466 +1,371 @@
 ---
 import Base from '../layouts/Base.astro';
-
-const work = [
-  {
-    icon: 'sync',
-    title: 'Keep every order flowing',
-    line: 'Orders, cancellations and returns from our two online stores and our retail stores reach the warehouse correctly.',
-    more: 'Online and retail orders each run on their own integrations, and I own the ones for orders, cancellations and returns. When the company switched returns providers, I rebuilt the returns and exchanges process.',
-    tools: 'Shopify, JD Edwards, Oracle Integration Cloud',
-  },
-  {
-    icon: 'tag',
-    title: 'Keep product data consistent',
-    line: 'Styles, pricing and seasons match between the design team’s system and the business system.',
-    more: 'These syncs run in both directions and are among our most complex automations. Sales and product data are also copied into a reporting database, set up so a rerun never creates duplicates.',
-    tools: 'Python, SQL, PolyPM, SQL Server, Oracle Autonomous Database',
-  },
-  {
-    icon: 'plug',
-    title: 'Connect the apps the business uses',
-    line: 'Third-party apps that support different sides of the business stay in sync with our systems.',
-    more: 'Wholesale orders from department-store partners are imported from order files into the business system. In-store traffic data lands in the reporting database. New-customer forms load straight into the business system. I also build custom syncs for very specific data other teams rely on.',
-    tools: 'Python, REST APIs',
-  },
-  {
-    icon: 'server',
-    title: 'Run the automation platform',
-    line: 'I manage the platform our scheduled jobs run on.',
-    more: 'That covers who has access, where the code lives and shared pipeline templates. As part of a small team, I helped move 28 automations off an aging integration tool and rewrite them in Python.',
-    tools: 'GitLab, GitLab CI, Linux',
-  },
-  {
-    icon: 'eye',
-    title: 'Watch every scheduled job',
-    line: 'One app shows whether each job is turned on and when it last finished successfully.',
-    more: 'Our jobs are scheduled across several systems, and GitLab only shows schedules one project at a time. I built a monitoring app that brings them all into one view.',
-    tools: 'GitLab, Oracle Cloud Infrastructure',
-  },
-  {
-    icon: 'app',
-    title: 'Build new internal apps',
-    line: 'I’m building an app to support the company’s move to vendor-made clothing.',
-    more: 'It’s built in Oracle APEX, the modern option we’re adopting for new business tools.',
-    tools: 'Oracle APEX, SQL',
-  },
-  {
-    icon: 'people',
-    title: 'Train the team',
-    line: 'I’m the go-to person for our code and platform, and I write the training.',
-    more: 'That includes primers and hands-on exercises for Oracle Integration Cloud, the one part of our stack where AI coding tools can’t help.',
-    tools: 'Oracle Integration Cloud, AI-assisted coding',
-  },
-];
-
-const icons: Record<string, string> = {
-  sync: '<path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/>',
-  tag: '<path d="M3.5 12.5V4.5a1 1 0 0 1 1-1h8l8 8-9 9z"/><circle cx="8.5" cy="8.5" r="1.5"/>',
-  plug: '<path d="M9 3v5M15 3v5M6.5 8h11v3a5.5 5.5 0 0 1-11 0zM12 16.5V21"/>',
-  server: '<rect x="4" y="4" width="16" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="16" height="6.5" rx="1.5"/><path d="M8 7.25h.01M8 16.75h.01"/>',
-  eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
-  app: '<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9h17M8 13h8M8 16h5"/>',
-  people: '<circle cx="9" cy="8.5" r="3"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9.5" r="2.4"/><path d="M15.5 14.6a4.6 4.6 0 0 1 5 4.9"/>',
-};
-
-const menu = [
-  { group: 'Languages', items: 'Python, SQL' },
-  { group: 'Databases', items: 'Oracle ATP & ADW, SQL Server, Snowflake, DuckDB' },
-  { group: 'Integration', items: 'Oracle Integration Cloud, REST & GraphQL APIs' },
-  { group: 'App building', items: 'Oracle APEX' },
-  { group: 'Scheduling & CI', items: 'GitLab CI, Linux runners, GitHub Actions, Prefect' },
-  { group: 'Transformation', items: 'SQL views, MERGE / upsert, dbt' },
-  { group: 'Systems', items: 'Shopify, JD Edwards, PolyPM, third-party apps' },
-  { group: 'Cloud & tooling', items: 'OCI Functions, Oracle Resource Scheduler, AWS S3 & IAM, Cloudflare, Git, AI coding tools' },
-];
-
-const timeline = [
-  { when: 'Dec 2023 – now', what: 'Data Engineer', where: 'Koos Manufacturing (AG Jeans)' },
-  { when: '2022', what: 'Web Developer', where: 'Crescendo Interactive' },
-  { when: '2021', what: 'B.S. Computer Information Systems', where: 'Cal Poly Pomona' },
-];
 ---
 <Base
   title="Michelle Lee · Data Engineer"
-  description="Michelle Lee is a data engineer in Los Angeles who builds and runs the pipelines between Shopify, JD Edwards and Oracle, and the CI platform they run on."
+  description="Michelle Lee is a data engineer in Los Angeles who builds Python ETL pipelines between Shopify, JD Edwards and Oracle, and owns the CI platform they run on."
 >
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-text">
-        <h1>Michelle Lee</h1>
-        <p class="hero-role">Data engineer in Los Angeles</p>
-        <p class="hero-lede prose">
-          I build the pipelines that move orders, returns and product data between Shopify,
-          JD Edwards and Oracle at AG Jeans, and I run the CI platform those pipelines are scheduled on.
-        </p>
-        <div class="hero-actions">
-          <a class="button" href="#projects">See my project</a>
-          <a class="button button--ghost" href="mailto:hello@michulee.com">Email me</a>
-        </div>
-      </div>
-      <figure class="portrait">
-        <div class="arch">
-          <img src="/img/portrait.jpg" alt="Illustrated portrait of Michelle" width="600" height="530" />
-        </div>
-        <figcaption>Portrait by DJARN</figcaption>
-      </figure>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Michelle Lee</h1>
+      <p class="hero-role">Data engineer in Los Angeles</p>
+      <p class="lede">I build the pipelines that move orders, returns and product data between Shopify, JD Edwards and Oracle at AG Jeans, and I own the CI platform those pipelines are scheduled on.</p>
+      <div class="hero-actions"><a class="button" href="#projects">See my project</a><a class="button button--ghost" href="mailto:hello@michulee.com">Email me</a></div>
     </div>
-  </section>
+    <figure class="portrait"><div class="arch"><img src="/img/portrait.jpg" alt="Illustrated portrait of Michelle" width="600" height="530"></div><figcaption>Portrait by DJARN</figcaption></figure>
+  </div>
+</section>
 
-  <section id="work">
-    <div class="wrap">
-      <h2>What I do at work</h2>
-      <p class="prose muted">
-        AG Jeans designs its clothing, makes some of it in-house and sources most from vendors,
-        then sells online, in its own stores and wholesale. Here’s how its data connects, and the parts I build and run.
-      </p>
-
-      <div class="flow" role="img" aria-label="Two online stores and retail stores connect to the company’s business system through order integrations. The design system, third-party apps and a new vendor app connect to it through Python automations. Sales and product data are also copied to a reporting database. Everything runs on a scheduled platform Michelle manages.">
-        <div class="flow-group">
-          <p class="flow-title">Where we sell</p>
-          <span class="chip">agjeans.com</span>
-          <span class="chip">agjeansoutlet.com</span>
-          <span class="chip">Retail stores</span>
-        </div>
-        <div class="flow-link"><span>Order integrations</span></div>
-        <div class="flow-hub">
-          <strong>Business system</strong>
-          <span>the company’s ERP and source of truth</span>
-        </div>
-        <div class="flow-link"><span>Python automations</span></div>
-        <div class="flow-group">
-          <p class="flow-title">Where products and partner data live</p>
-          <span class="chip">Product management system</span>
-          <span class="chip">Third-party apps</span>
-        </div>
-        <p class="flow-note">Sales and product data are also copied into a reporting database for the business to analyze.</p>
-        <p class="flow-base">Every connection runs on a schedule, on the platform I manage, watched by a monitoring app I built.</p>
-      </div>
-
-      <div class="roles">
-        {work.map((w) => (
-          <details class="role">
-            <summary>
-              <span class="role-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[w.icon]} /></span>
-              <span class="role-text"><strong>{w.title}</strong><span>{w.line}</span></span>
-              <span class="role-toggle" aria-hidden="true">+</span>
-            </summary>
-            <div class="role-more">
-              <p>{w.more}</p>
-              <p class="tools">{w.tools}</p>
-            </div>
-          </details>
-        ))}
-      </div>
+<section id="journey">
+  <div class="wrap">
+    <h2>How I got here</h2>
+    <div class="intro">
+      <p>I started out building websites with HTML and CSS, because I enjoyed building visuals and interactive things.</p>
+      <p>Then I built a Shopify store for my cousin with more than 8,000 products. AG Jeans saw it, and in 2023 they hired me to keep their Shopify orders moving through a low-code orchestration tool.</p>
     </div>
-  </section>
 
-  <section id="projects">
-    <div class="wrap">
-      <h2>Outside work</h2>
-      <p class="prose muted">
-        A pipeline I built and run on my own time, held to the same standards as the ones I run at work.
-      </p>
 
-      <article class="project">
-        <div class="project-head">
-          <h3><a href="/budget-pipeline/">Budget Pipeline</a></h3>
-          <span class="tag tag--done">Running daily</span>
+
+    <div class="growth">
+      <h3>What each stage added at AG Jeans</h3>
+      <p class="sub">Each step shows only the new skills from that stage.</p>
+      <svg viewBox="0 0 900 385" role="img" aria-label="Skills added at AG Jeans, shown as a staircase. Step 1, low-code orchestration from 2023 to 2026, added Shopify, the JD Edwards ERP, low-code orchestration and REST APIs. Step 2, Python pipelines and platform infrastructure since 2026, added Python ETL pipelines, SQL transformations, batch and incremental loads, shared CI and templates, secrets management, and logging, monitoring and alerts. A small figure is stepping up onto the second step.">
+        <path d="M110 326 V318 H470 V278 H790 V326 Z" style="fill:var(--roast);opacity:.55"/><path d="M110 318 H470 V278 H790" style="fill:none;stroke:var(--brass);stroke-width:2;stroke-linejoin:round"/>
+        <g font-family="Hanken Grotesk, system-ui" font-size="14" text-anchor="middle">
+          <rect x="150" y="280" width="260" height="32" rx="9" style="fill:var(--rose);opacity:0.75"/><text x="280.0" y="301" fill="#2a1d19">Shopify</text><rect x="150" y="242" width="260" height="32" rx="9" style="fill:var(--rose);opacity:0.75"/><text x="280.0" y="263" fill="#2a1d19">ERP (JD Edwards)</text><rect x="150" y="204" width="260" height="32" rx="9" style="fill:var(--rose);opacity:0.75"/><text x="280.0" y="225" fill="#2a1d19">Low-code orchestration</text><rect x="150" y="166" width="260" height="32" rx="9" style="fill:var(--rose);opacity:0.75"/><text x="280.0" y="187" fill="#2a1d19">REST APIs</text><text x="280.0" y="350" fill="#f3e8de" font-size="14" font-weight="600">1 · Low-code orchestration</text><text x="280.0" y="369" fill="#c9a463" font-size="12.5">2023 – 2026</text><rect x="490" y="240" width="260" height="32" rx="9" style="fill:var(--sage);opacity:0.55"/><text x="620.0" y="261" fill="#2a1d19">Python ETL pipelines</text><rect x="490" y="202" width="260" height="32" rx="9" style="fill:var(--sage);opacity:0.64"/><text x="620.0" y="223" fill="#2a1d19">SQL transformations</text><rect x="490" y="164" width="260" height="32" rx="9" style="fill:var(--sage);opacity:0.73"/><text x="620.0" y="185" fill="#2a1d19">Batch + incremental loads</text><rect x="490" y="126" width="260" height="32" rx="9" style="fill:var(--sage);opacity:0.82"/><text x="620.0" y="147" fill="#2a1d19">Shared CI + templates</text><rect x="490" y="88" width="260" height="32" rx="9" style="fill:var(--sage);opacity:0.91"/><text x="620.0" y="109" fill="#2a1d19">Secrets management</text><rect x="490" y="50" width="260" height="32" rx="9" style="fill:var(--sage);opacity:1.00"/><text x="620.0" y="71" fill="#2a1d19">Logging, monitoring + alerts</text><text x="620.0" y="350" fill="#f3e8de" font-size="14" font-weight="600">2 · Python pipelines and platform infrastructure</text><text x="620.0" y="369" fill="#c9a463" font-size="12.5">2026 – today</text>
+        </g>
+        <g style="stroke:var(--brass);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;fill:none">
+          <circle cx="464" cy="216" r="8" style="fill:var(--brass);stroke:none"/>
+          <path d="M464 226 L460 252"/>
+          <path d="M460 252 L474 264 L477 278"/>
+          <path d="M460 252 L452 274 L446 318"/>
+          <path d="M463 234 L474 244"/>
+          <path d="M463 234 L451 244"/>
+        </g>
+      </svg>
+    </div>
+
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <ol class="timeline">
+      <li class="compact"><span class="tl-when">2021</span><span class="tl-what">B.S. Computer Information Systems <span class="tl-at">· Cal Poly Pomona</span></span></li>
+      <li class="compact"><span class="tl-when">2022</span><span class="tl-what">Web Developer <span class="tl-at">· Crescendo Interactive</span></span></li>
+      <li>
+        <span class="tl-when">Dec 2023 – present</span>
+        <span class="tl-what">Data Engineer</span>
+        <span class="tl-where">Koos Manufacturing (AG Jeans)</span>
+        <div class="tl-body">
+          <p class="tl-context">AG Jeans is an omnichannel retailer: it designs its clothing, makes it both in-house and through vendors, then sells online, in its own stores and wholesale. I keep data moving between the many systems behind all of it.</p>
+          <ol class="subtl">
+            <li class="sub lc">
+              <p class="sub-head"><span class="sub-what">Low-code orchestration</span><span class="sub-when">2023 – 2026</span></p>
+              <p class="tl-human">I was hired to keep Shopify orders flowing, before we wrote any Python.</p>
+          <ul class="ti-list lc"><li><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></span><span>Own the orchestration of hundreds of Shopify orders a day, plus cancellations and returns, into the JD Edwards ERP</span></li><li><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></span><span>Rebuilt the returns and exchanges process when we switched returns providers, so returns kept flowing through the switch</span></li></ul>
+            </li>
+
+            <li class="sub py">
+              <p class="sub-head"><span class="sub-what">Python pipelines and platform infrastructure</span><span class="sub-when">Since 2026</span></p>
+              <p class="tl-human">Then we moved to code, and I took ownership of the platform it runs on.</p>
+          <ul class="ti-list py"><li><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M13.5 5l-3 14"/></svg></span><span>Migrated 28 automations from an aging orchestration tool to Python ETL pipelines with a small team, and now own and maintain them</span></li><li><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg></span><span>Built the testing, debugging and code review the old tool lacked, so changes ship faster and safer, including AI-assisted code</span></li><li><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg></span><span>Run scheduled batch pipelines, from every 10 minutes to weekly, that clean, transform and sync data across our product, wholesale and third-party systems, with no duplicates on rerun</span></li><li><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="16" height="6.5" rx="1.5"/><path d="M8 7.25h.01M8 16.75h.01"/></svg></span><span>Own our GitLab infrastructure end to end, from runners and CI/CD templates to secrets, with centralized logging, metrics and alerting in OCI that flags failed or missed runs</span></li><li><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9.5" r="2.4"/><path d="M15.5 14.6a4.6 4.6 0 0 1 5 4.9"/></svg></span><span>Trained teammates on our code and platform</span></li></ul>
+            </li>
+          </ol>
         </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Outside work</h2>
+    <p class="muted">A pipeline I built and run on my own time, held to the same standards as the ones I run at work.</p>
+    <article class="project">
+      <div class="project-top">
+      <div>
+        <h3>Budget Pipeline <span class="tag">Running daily</span></h3>
         <p class="stack">Python · dbt · Snowflake · AWS S3 · Prefect · GitHub Actions · Cloudflare</p>
-        <p class="prose">
-          Shopping is my most expensive hobby, and I’m Amazon’s best customer. Budgeting apps
-          couldn’t tell me what I actually bought there, so I built my own: the cheapest option I could
-          find that’s still secure, made for exactly how I spend. Every morning it pulls my bank and card activity,
-          matches Amazon charges to the order history I export from Amazon, tests it all and updates a
-          private dashboard with spending, goals and retirement projections.
-        </p>
-        <ul class="why-list prose">
-          <li><span class="tag tag--done">I use it daily</span> It replaced my budgeting app. I check it before I buy something, not just when I’m curious.</li>
-          <li><span class="tag tag--done">About $15 a year</span> The only paid part is SimpleFIN, the service that connects to my banks ($15 a year). That’s less than a typical budgeting app subscription.</li>
-          <li><span class="tag tag--done">Itemizes Amazon</span> Every Amazon charge is split into the items in the order, with returns taken off, which budgeting apps don’t do.</li>
-          <li><span class="tag tag--done">Built around me</span> Weekly paychecks, card due dates, savings goals without bank rules and retirement plans for different rents.</li>
-        </ul>
-        <div class="project-links">
-          <a class="button" href="/budget-pipeline/">Read the case study</a>
-          <a class="button button--ghost" href="/budget-pipeline/demo/">Try the demo</a>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section id="menu" class="menu-section">
-    <div class="wrap">
-      <div class="menu-board">
-        <h2>What I work with</h2>
-        <dl class="menu">
-          {menu.map((m) => (
-            <div class="menu-row">
-              <dt>{m.group}</dt>
-              <dd>{m.items}</dd>
-            </div>
-          ))}
-        </dl>
+        <p class="desc" style="margin-bottom:0">Budgeting apps couldn't tell me what I actually bought on Amazon, so I built my own. Every morning it pulls my bank and card activity, matches Amazon charges to my exported order history, tests it all and updates a private dashboard with spending, goals and retirement projections. It costs about $15 a year.</p>
       </div>
-    </div>
-  </section>
+        <div class="links"><a class="button" href="/budget-pipeline/">Read the case study</a><a class="button button--ghost" href="/budget-pipeline/demo/">Try the demo</a></div>
+      </div>
+      <ol class="pflow" aria-label="How the data gets to the dashboard"><li><strong>Sources</strong><span>bank, card + Amazon orders</span></li><li><strong>Ingest</strong><span>Python + Prefect every morning, files staged in AWS S3</span></li><li><strong>Warehouse</strong><span>raw tables in Snowflake</span></li><li><strong>Transform</strong><span>dbt models + tests</span></li><li><strong>Dashboard</strong><span>rebuilt daily</span></li></ol>
+      <figure class="reel" id="reel" style="margin:0">
+        <video id="demoVideo" muted playsinline loop preload="auto" poster="/img/budget-poster.png" aria-label="A short loop clicking through the Budget dashboard demo's overview and spending tabs, with made-up data">
+          <source src="/video/budget-demo.webm" type="video/webm">
+          <source src="/video/budget-demo.mp4" type="video/mp4">
+        </video>
+        <span class="hint">Plays when in view</span>
+        <figcaption>The last step of the pipeline: a dashboard rebuilt every morning (shown with made-up data)</figcaption>
+      </figure>
+    </article>
+  </div>
+</section>
 
-  <section id="experience">
-    <div class="wrap">
-      <h2>Experience</h2>
-      <ol class="timeline">
-        {timeline.map((t) => (
-          <li>
-            <span class="when">{t.when}</span>
-            <span class="what">{t.what}</span>
-            <span class="where">{t.where}</span>
-          </li>
-        ))}
-      </ol>
-      <p class="prose muted earlier">
-        Before data work I built websites with React and JavaScript, which is where this site started in 2020.
-      </p>
+<section id="menu">
+  <div class="wrap">
+    <div class="menu-board">
+      <h2>What I work with</h2>
+      <dl class="menu">
+        <div class="menu-row"><dt>Languages</dt><dd>Python, SQL</dd></div>
+        <div class="menu-row"><dt>Databases</dt><dd>Oracle ATP &amp; ADW, SQL Server, Snowflake, DuckDB</dd></div>
+        <div class="menu-row"><dt>Orchestration</dt><dd>Oracle Integration Cloud, Prefect</dd></div>
+        <div class="menu-row"><dt>APIs</dt><dd>REST &amp; GraphQL</dd></div>
+        <div class="menu-row"><dt>App building</dt><dd>Oracle APEX</dd></div>
+        <div class="menu-row"><dt>Scheduling &amp; CI</dt><dd>GitLab CI, Linux runners, GitHub Actions</dd></div>
+        <div class="menu-row"><dt>Transformation</dt><dd>SQL views, MERGE / upsert, dbt</dd></div>
+        <div class="menu-row"><dt>Systems</dt><dd>Shopify, JD Edwards, PolyPM, third-party apps</dd></div>
+        <div class="menu-row"><dt>Cloud &amp; tooling</dt><dd>OCI Functions, OCI Logging &amp; Monitoring, Oracle Resource Scheduler, AWS S3 &amp; IAM, Cloudflare, Git, AI coding tools</dd></div>
+      </dl>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="contact" class="contact">
-    <div class="wrap">
-      <h2>Let’s talk</h2>
-      <p class="prose">
-        I’m interested in data engineering roles focused on pipelines and the platforms they run on.
-        Email is the fastest way to reach me.
-      </p>
-      <a class="button" href="mailto:hello@michulee.com">hello@michulee.com</a>
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <p>What keeps me here is the data itself. Clean, connected data is what makes everything else work, AI included. I'm interested in data engineering roles focused on pipelines and the platforms they run on.</p>
+    <div class="socials">
+      <a class="button icon-btn" href="mailto:hello@michulee.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>hello@michulee.com</a>
+      <a class="button button--ghost icon-btn" href="https://www.linkedin.com/in/michulee/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
+      <a class="button button--ghost icon-btn" href="https://github.com/michulee"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a>
     </div>
-  </section>
+  </div>
+</section>
 </Base>
 
+<script is:inline>
+(function(){
+  var v=document.getElementById('demoVideo'), reel=document.getElementById('reel');
+  if(!v) return;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){v.setAttribute('controls','');reel.querySelector('.hint').textContent='Press play';return;}
+  function play(){var p=v.play();if(p&&p.catch)p.catch(function(){v.setAttribute('controls','');});reel.classList.add('playing');}
+  function stop(){v.pause();reel.classList.remove('playing');}
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?play():stop();});},{threshold:.5}).observe(v);
+  }else{v.setAttribute('controls','');}
+})();
+</script>
+
 <style>
-  .hero { padding-top: clamp(1.5rem, 5vw, 4rem); border-top: 0; }
-  .hero-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr);
-    gap: clamp(2rem, 6vw, 5rem);
-    align-items: center;
-  }
-  .hero h1 {
-    font-size: clamp(3.4rem, 2rem + 7vw, 7.5rem);
-    font-weight: 300;
-    font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144;
-    line-height: 0.95;
-    letter-spacing: -0.03em;
-  }
-  .hero-role {
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: clamp(1.25rem, 1rem + 1vw, 1.7rem);
-    color: var(--rose);
-    margin: 1rem 0 1.5rem;
-  }
-  .hero-lede { font-size: 1.15rem; color: var(--foam); }
-  .hero-actions { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 2rem; }
+section{padding:clamp(3rem,7vw,5rem) 0}
+.chip{font-size:.82rem;padding:.2rem .65rem;border-radius:999px;background:var(--roast);color:var(--foam);border:1px solid var(--grain);white-space:nowrap}
+.note{font-size:.8rem;color:var(--brass);border:1px dashed var(--brass);border-radius:8px;padding:.15rem .5rem;display:inline-block;margin-bottom:1rem}
+#journey,#experience,#projects{position:relative;isolation:isolate;overflow:hidden}
+#journey::before,#experience::before,#projects::before{content:'';position:absolute;z-index:-1;pointer-events:none;background-repeat:no-repeat;background-size:contain}
+#journey::before{background-image:url(/img/bg/vine.svg);width:240px;height:310px;right:max(0px,calc(50% - 720px));top:-10px;opacity:.1}
+#experience::before{background-image:url(/img/bg/cup.svg);width:190px;height:200px;right:max(1.5vw,calc(50% - 760px));bottom:-36px;opacity:.08;transform:rotate(-6deg)}
+#projects::before{background-image:url(/img/bg/vine.svg);width:300px;height:390px;right:max(0px,calc(50% - 720px));top:-10px;opacity:.12}
+.menu-board{position:relative;isolation:isolate;overflow:hidden}
+.menu-board::before{content:'';position:absolute;inset:0;z-index:-1;background:url(/img/bg/grain.svg) 0 0/520px auto repeat;opacity:.05;pointer-events:none}
+#experience::before,#journey::before{display:none}
+#projects::before{width:160px;height:210px;opacity:.09}
+.contact h2{font-size:clamp(2.2rem,1.6rem + 2.5vw,3.5rem);font-style:italic;font-variation-settings:'SOFT' 100,'WONK' 1}
 
-  /* an arched café window holding the portrait */
-  .arch {
-    margin: 0;
-    background: var(--oat);
-    border-radius: var(--radius-arch);
-    aspect-ratio: 4 / 5;
-    overflow: hidden;
-    display: flex;
-    align-items: flex-end;
-    box-shadow: 0 0 0 10px var(--walnut), 0 0 0 11px var(--brass);
-    animation: glow-in 1.2s ease-out both;
-  }
-  .portrait { margin: 0; }
-  .portrait figcaption { margin-top: 1.1rem; text-align: center; font-size: .8rem; color: var(--foam); }
-  .arch img { width: 100%; height: 88%; object-fit: cover; object-position: center 70%; mix-blend-mode: multiply; }
-  @keyframes glow-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-  @media (prefers-reduced-motion: reduce) { .arch { animation: none; } }
 
-  /* how the data connects */
-  .flow {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 7.5rem minmax(0, .8fr) 7.5rem minmax(0, 1fr);
-    align-items: center;
-    gap: .75rem 0;
-    margin: 2.5rem 0 2.75rem;
-  }
-  .flow-group {
-    background: var(--walnut);
-    border: 1px solid var(--grain);
-    border-radius: 18px;
-    padding: 1.1rem 1.2rem 1.2rem;
-    display: flex; flex-wrap: wrap; gap: .45rem;
-    align-content: flex-start;
-  }
-  .flow-title { flex-basis: 100%; margin: 0 0 .35rem; font-family: var(--serif); font-size: 1.1rem; }
-  .chip { font-size: .85rem; padding: .2rem .65rem; border-radius: 999px; background: var(--roast); color: var(--foam); border: 1px solid var(--grain); }
-  .chip--new { border-style: dashed; border-color: var(--sage-deep); color: var(--sage); }
-  .flow-hub {
-    background: var(--rose); color: var(--roast);
-    border-radius: 999px 999px 22px 22px;
-    padding: 2rem 1rem 1.4rem;
-    text-align: center; display: grid; gap: .2rem;
-  }
-  .flow-hub strong { font-family: var(--serif); font-weight: 500; font-size: 1.35rem; }
-  .flow-hub span { font-size: .85rem; line-height: 1.3; }
-  .flow-link { position: relative; height: 3rem; }
-  .flow-link::before { content: ''; position: absolute; left: 10px; right: 10px; top: 50%; border-top: 1.5px solid var(--brass); }
-  .flow-link::after {
-    content: ''; position: absolute; inset: calc(50% - 5px) 0 auto 0; height: 10px;
-    background:
-      linear-gradient(135deg, transparent 50%, var(--brass) 50%) left / 10px 10px no-repeat,
-      linear-gradient(-45deg, transparent 50%, var(--brass) 50%) right / 10px 10px no-repeat;
-    clip-path: polygon(0 50%, 10px 0, 10px 100%, 0 50%, 100% 50%, calc(100% - 10px) 0, calc(100% - 10px) 100%);
-  }
-  .flow-link span { position: absolute; bottom: calc(50% + 6px); left: 0; right: 0; text-align: center; font-size: .78rem; line-height: 1.2; color: var(--brass); }
-  .flow-note { grid-column: 1 / -1; margin: .5rem 0 0; text-align: center; color: var(--foam); font-size: .92rem; }
-  .flow-base { grid-column: 1 / -1; margin: 0; border: 1px dashed var(--sage-deep); border-radius: 14px; padding: .75rem 1rem; text-align: center; color: var(--sage); font-size: .95rem; }
 
-  /* the roles, one line each, details on tap */
-  .roles { max-width: 56rem; border-top: 1px solid var(--grain); }
-  .role { border-bottom: 1px solid var(--grain); }
-  .role summary { list-style: none; display: grid; grid-template-columns: 2.75rem 1fr auto; gap: 1rem; align-items: center; padding: 1rem 0; cursor: pointer; }
-  .role summary::-webkit-details-marker { display: none; }
-  .role summary:hover .role-text strong { color: var(--rose); }
-  .role-icon { width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--walnut); color: var(--rose); display: grid; place-items: center; }
-  .role-icon svg { width: 1.3rem; height: 1.3rem; }
-  .role-text { display: grid; gap: .15rem; }
-  .role-text strong { font-family: var(--serif); font-weight: 400; font-size: 1.2rem; transition: color .15s; }
-  .role-text > span { color: var(--foam); }
-  .role-toggle { font-size: 1.4rem; color: var(--brass); transition: transform .2s; padding: 0 .25rem; }
-  .role[open] .role-toggle { transform: rotate(45deg); }
-  .role-more { padding: 0 0 1.25rem 3.75rem; color: var(--foam); max-width: 66ch; }
-  .role-more p { margin: 0 0 .4rem; }
-  .role-more .tools { color: var(--sage); font-size: .92rem; margin: 0; }
-  @media (prefers-reduced-motion: reduce) { .role-toggle, .role-text strong { transition: none; } }
 
-  .project { padding: 2rem 0; }
-  .project + .project { border-top: 1px dashed var(--grain); }
-  .project-head { display: flex; align-items: center; gap: .9rem; flex-wrap: wrap; }
-  .project-head a { color: var(--milk); text-decoration: none; }
-  .project-head a:hover { color: var(--rose); }
-  .stack { color: var(--sage); font-size: .95rem; margin: .5rem 0 1rem; }
-  .project code { font-size: .9em; background: var(--walnut); padding: .05rem .35rem; border-radius: 4px; }
-  .status-list { list-style: none; padding: 0; margin: 0 0 1.25rem; }
-  .status-list li { display: grid; grid-template-columns: 4.2rem 1fr; gap: .75rem; align-items: baseline; margin: .6rem 0; color: var(--foam); }
-  .status-list .tag { justify-self: start; }
-  .project-links { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1.5rem; }
-  .why-list { list-style: none; padding: 0; margin: 0; }
-  .why-list li { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; align-items: baseline; margin: .7rem 0; color: var(--foam); }
-  .why-list .tag { justify-self: start; }
-  @media (max-width: 560px) { .why-list li { grid-template-columns: 1fr; gap: .3rem; } }
 
-  /* the café menu board: groups on the left, a brass dotted leader, the items on the right */
-  .menu-board {
-    background: var(--walnut);
-    border-radius: 28px;
-    padding: clamp(1.75rem, 5vw, 3.5rem);
-    border: 1px solid var(--grain);
-  }
-  .menu-board h2 { text-align: center; font-style: italic; font-variation-settings: 'SOFT' 100, 'WONK' 1; }
-  .menu { margin: 0 auto; max-width: 52rem; }
-  .menu-row { display: flex; align-items: baseline; gap: .75rem; padding: .55rem 0; }
-  .menu-row dt { font-family: var(--serif); font-size: 1.15rem; white-space: nowrap; }
-  .menu-row dd {
-    margin: 0;
-    flex: 1;
-    display: flex;
-    align-items: baseline;
-    gap: .75rem;
-    color: var(--foam);
-    text-align: right;
-  }
-  .menu-row dd::before {
-    content: '';
-    flex: 1;
-    min-width: 2rem;
-    border-bottom: 2px dotted var(--brass);
-    opacity: .55;
-    transform: translateY(-0.3em);
-  }
 
-  .timeline { list-style: none; padding: 0; margin: 0; max-width: 46rem; }
-  .timeline li {
-    display: grid;
-    grid-template-columns: 9.5rem 1fr;
-    grid-template-areas: 'when what' 'when where';
-    column-gap: 1.5rem;
-    padding: 1rem 0 1rem 0;
-    border-left: 1px solid var(--grain);
-    position: relative;
-  }
-  .timeline li::before {
-    content: '';
-    position: absolute;
-    left: -5px; top: 1.45rem;
-    width: 9px; height: 9px; border-radius: 50%;
-    background: var(--rose);
-  }
-  .when { grid-area: when; color: var(--brass); padding-left: 1.25rem; font-size: .95rem; padding-top: .15rem; }
-  .what { grid-area: what; font-family: var(--serif); font-size: 1.25rem; }
-  .where { grid-area: where; color: var(--foam); }
-  .earlier { margin-top: 1.75rem; }
 
-  .contact h2 { font-size: clamp(2.2rem, 1.6rem + 2.5vw, 3.5rem); font-style: italic; font-variation-settings: 'SOFT' 100, 'WONK' 1; }
-  .contact .prose { color: var(--foam); margin-bottom: 1.75rem; }
 
-  /* ---------- quiet café motifs, one per section, kept to the edges ---------- */
-  #work, #projects { position: relative; isolation: isolate; overflow: hidden; }
-  #work::before, #projects::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    pointer-events: none;
-    background-repeat: no-repeat;
-    background-size: contain;
-  }
-  /* a cup and saucer, bottom right */
-  #work::before {
-    background-image: url('/img/bg/cup.svg');
-    width: 190px; height: 200px;
-    right: max(1.5vw, calc(50% - 760px)); bottom: -36px;
-    opacity: .08;
-    transform: rotate(-6deg);
-  }
-  /* a pothos vine trailing from the top right */
-  #projects::before {
-    background-image: url('/img/bg/vine.svg');
-    width: 300px; height: 390px;
-    right: max(0px, calc(50% - 720px)); top: -10px;
-    opacity: .12;
-  }
-  /* faint wood grain on the menu board */
-  .menu-board { position: relative; isolation: isolate; overflow: hidden; }
-  .menu-board::before {
-    content: '';
-    position: absolute; inset: 0; z-index: -1;
-    background: url('/img/bg/grain.svg') 0 0 / 520px auto repeat;
-    opacity: .05;
-    pointer-events: none;
-  }
+.hero{padding-top:clamp(1.5rem,5vw,4rem)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr);gap:clamp(2rem,6vw,5rem);align-items:center}
+.hero h1{font-size:clamp(3.4rem,2rem + 7vw,7.5rem);font-weight:300;font-variation-settings:'SOFT' 100,'WONK' 1,'opsz' 144;line-height:.95;letter-spacing:-.03em}
+.hero-role{font-family:var(--serif);font-style:italic;font-size:clamp(1.25rem,1rem + 1vw,1.7rem);color:var(--rose);margin:1rem 0 1.5rem}
+.hero p.lede{font-size:1.15rem;color:var(--foam);max-width:58ch;margin:0 0 1.6rem}
+.hero-actions{display:flex;gap:.75rem;flex-wrap:wrap}
+.portrait{margin:0 0 0 auto;max-width:340px;width:100%}
+.arch{margin:0;background:#efe2d3;border-radius:999px 999px 18px 18px;aspect-ratio:4/5;overflow:hidden;display:flex;align-items:flex-end;box-shadow:0 0 0 10px var(--walnut),0 0 0 11px var(--brass);animation:glow-in 1.2s ease-out both}
+.arch img{display:block;width:100%;height:88%;object-fit:cover;object-position:center 70%;mix-blend-mode:multiply}
+.portrait figcaption{margin-top:1.1rem;text-align:center;font-size:.8rem;color:var(--foam)}
+@keyframes glow-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (max-width:760px){.hero-grid{grid-template-columns:1fr}.portrait{margin:0 auto;max-width:260px;order:-1}}
 
-  @media (max-width: 760px) {
-    #work::before { display: none; }
-    #projects::before { width: 160px; height: 210px; opacity: .09; }
-  }
 
-  @media (max-width: 760px) {
-    .hero-grid { grid-template-columns: 1fr; }
-    .portrait { max-width: 260px; order: -1; }
-    .flow { grid-template-columns: 1fr; gap: 0; }
-    .flow-link { height: 3.25rem; }
-    .flow-link::before { left: 50%; right: auto; top: 8px; bottom: 8px; border-top: 0; border-left: 1.5px solid var(--brass); }
-    .flow-link::after { display: none; }
-    .flow-link span { bottom: auto; top: 50%; transform: translateY(-50%); left: calc(50% + .75rem); text-align: left; }
-    .flow-hub { border-radius: 22px; padding: 1.25rem 1rem; }
-    .flow-note { margin: 1rem 0 .75rem; }
-    .role-more { padding-left: 0; }
-    .menu-row { flex-wrap: wrap; gap: .1rem; }
-    .menu-row dd { flex-basis: 100%; text-align: left; }
-    .menu-row dd::before { display: none; }
-    .timeline li { grid-template-columns: 1fr; grid-template-areas: 'when' 'what' 'where'; }
-    .what, .where { padding-left: 1.25rem; }
-  }
+.xp{list-style:none;margin:0 0 2rem;padding:0;display:grid;grid-template-columns:1fr 1fr 1.3fr;position:relative}
+.xp::before{content:'';position:absolute;left:6px;right:0;top:6px;border-top:1.5px solid var(--grain)}
+.xp li{position:relative;padding:1.4rem 1rem 0 0;display:grid;gap:.15rem}
+.xp li::before{content:'';position:absolute;left:0;top:0;width:13px;height:13px;border-radius:50%;background:var(--rose)}
+.xp li.xp-now::before{background:var(--sage);box-shadow:0 0 0 4px rgba(163,188,152,.2)}
+.xp-when{font-size:.85rem;color:var(--brass)}
+.xp strong{font-family:var(--serif);font-weight:400;font-size:1.2rem}
+.xp-where{color:var(--foam);font-size:.95rem}
+.xp-stage{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--foam);opacity:.75;margin-top:.2rem}
+@media (max-width:760px){.xp{grid-template-columns:1fr;gap:1.2rem;padding-left:1.6rem}.xp::before{left:6px;right:auto;top:0;bottom:0;border-top:0;border-left:1.5px solid var(--grain)}.xp li{padding:0}.xp li::before{left:-1.6rem;top:.25rem}}
+.intro{max-width:60ch;margin:0 0 2rem;color:var(--foam)}
+.intro p{margin:0 0 .9rem}
+.intro p:last-child{margin-bottom:0}
+.growth{background:var(--walnut);border:1px solid var(--grain);border-radius:20px;padding:1.5rem 1.5rem .75rem;margin-bottom:2rem}
+.growth h3{font-size:1.25rem}
+.growth .sub{color:var(--foam);font-size:.9rem;margin:.3rem 0 .5rem}
+.growth svg{width:100%;height:auto;display:block}
+.stages{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+@media (max-width:860px){.stages{grid-template-columns:1fr}}
+.stage{border-top:2px solid var(--brass);padding-top:1rem;min-width:0}
+.stage .when{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
+.stage h3{font-size:1.4rem;margin:.3rem 0 .4rem}
+.stage .human{color:var(--rose);font-family:var(--serif);font-style:italic;margin:0 0 .6rem}
+.stage ul{margin:0 0 .8rem;padding-left:1.1rem;color:var(--foam)}
+.stage li{margin-bottom:.3rem}
+.stage .carry{font-size:.92rem;margin:0 0 .8rem}
+.stage .carry b{color:var(--sage);font-weight:600}
+.stage .chips{display:flex;flex-wrap:wrap;gap:.35rem}
+.edu{color:var(--foam);font-size:.92rem;margin:1.75rem 0 0}
+
+
+.timeline{list-style:none;padding:0;margin:0;max-width:52rem}
+.timeline>li{display:grid;grid-template-columns:9.5rem 1fr;grid-template-areas:'when what' 'when where' 'when body';column-gap:1.5rem;padding:1.1rem 0 1.4rem;border-left:1px solid var(--grain);position:relative}
+.timeline>li::before{content:'';position:absolute;left:-5px;top:1.45rem;width:9px;height:9px;border-radius:50%;background:var(--rose)}
+.tl-when{grid-area:when;color:var(--brass);padding-left:1.25rem;font-size:.95rem;padding-top:.15rem}
+.tl-what{grid-area:what;font-family:var(--serif);font-size:1.3rem}
+.tl-where{grid-area:where;color:var(--foam)}
+.tl-body{grid-area:body;margin-top:.7rem}
+.tl-body ul{margin:0 0 .8rem;padding-left:1.1rem;color:var(--foam)}
+.tl-body li{margin-bottom:.3rem}
+.tl-body li::marker{color:var(--brass)}
+.tl-body .chips{display:flex;flex-wrap:wrap;gap:.35rem}
+.tl-phase{display:inline-flex;align-items:center;gap:.6rem;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;margin:.4rem 0 .7rem;padding:.25rem .75rem .25rem .6rem;border-radius:999px;background:var(--walnut);border-left:3px solid}
+.tl-phase em{font-style:normal;letter-spacing:.04em;text-transform:none;color:var(--foam)}
+.tl-phase.lc{color:var(--rose);border-left-color:var(--rose-deep)}
+.tl-phase.py{color:var(--sage);border-left-color:var(--sage-deep)}
+.tl-body .ti-list,.ti-list{list-style:none;margin:0 0 1rem;padding:0;display:grid;grid-template-columns:1fr;gap:.65rem;max-width:60ch}
+@media (max-width:760px){.ti-list{grid-template-columns:1fr}}
+.ti-list li{display:grid;grid-template-columns:2.1rem 1fr;gap:.7rem;align-items:center;color:var(--foam);font-size:.95rem;line-height:1.45}
+.ti{width:2.1rem;height:2.1rem;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--grain);color:var(--brass)}
+.ti svg{width:1.05rem;height:1.05rem}
+.ti-list.lc .ti{border-color:var(--rose-deep);color:var(--rose)}
+.ti-list.py .ti{border-color:var(--sage-deep);color:var(--sage)}
+.timeline>li.phase{border-left:1.5px dashed var(--grain);margin-left:-.25px;padding-top:.6rem}
+.timeline>li.phase::before{left:-7px;width:13px;height:13px;background:var(--roast);border:2px solid var(--rose-deep);top:1rem}
+.timeline>li.phase.py::before{border-color:var(--sage-deep)}
+.timeline>li.phase .tl-when{font-size:.85rem}
+.timeline>li.phase.lc .tl-when,.timeline>li.phase.lc .tl-what{color:var(--rose)}
+.timeline>li.phase.py .tl-when,.timeline>li.phase.py .tl-what{color:var(--sage)}
+.timeline>li.phase .tl-what{font-size:1.1rem;font-style:italic}
+.timeline>li.phase .tl-body{margin-top:.4rem}
+.subtl{list-style:none;margin:1.4rem 0 0;padding:0 0 0 1.6rem;border-left:1.5px dashed var(--grain);position:relative}
+.subtl>li.sub{position:relative;padding:0 0 1.6rem}
+.subtl>li.sub:last-child{padding-bottom:.2rem}
+.subtl>li.sub::before{content:'';position:absolute;left:calc(-1.6rem - 7px);top:.3rem;width:13px;height:13px;border-radius:50%;background:var(--roast);border:2px solid var(--rose-deep)}
+.subtl>li.sub.py::before{border-color:var(--sage-deep)}
+.sub-head{display:flex;align-items:baseline;gap:.75rem;flex-wrap:wrap;margin:0 0 .35rem}
+.sub-what{font-family:var(--serif);font-style:italic;font-size:1.15rem}
+.sub-when{font-size:.8rem;padding:.1rem .6rem;border-radius:999px;border:1px solid}
+.sub.lc .sub-what,.sub.lc .sub-when{color:var(--rose)}.sub.lc .sub-when{border-color:var(--rose-deep)}
+.sub.py .sub-what,.sub.py .sub-when{color:var(--sage)}.sub.py .sub-when{border-color:var(--sage-deep)}
+.timeline>li.compact{grid-template-areas:'when what';padding:.7rem 0}
+.timeline>li.compact::before{top:1.1rem}
+.timeline>li.compact .tl-what{font-size:1.1rem}
+.tl-at{font-family:var(--sans);font-size:.95rem;color:var(--foam)}
+.sub.lc .tl-human{color:var(--rose)}.sub.py .tl-human{color:var(--sage)}
+.tl-human{font-family:var(--serif);font-style:italic;color:var(--brass);margin:-.2rem 0 .8rem}
+.phase.lc .tl-human{color:var(--rose)}
+.phase.py .tl-human{color:var(--sage)}
+.tl-context{color:var(--foam);margin:0 0 1.2rem;max-width:62ch}
+.tl-body .stats{margin-bottom:1rem}
+.earlier{color:var(--foam);margin:1.5rem 0 0;max-width:60ch}
+@media (max-width:760px){.timeline>li{grid-template-columns:1fr;grid-template-areas:'when' 'what' 'where' 'body'}.tl-what,.tl-where,.tl-body{padding-left:1.25rem}}
+
+
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-bottom:1.5rem}
+@media (max-width:860px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{border-top:2px solid var(--brass);padding-top:.9rem}
+.stat strong{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(2.2rem,1.6rem + 2vw,3rem);line-height:1;color:var(--milk);font-variation-settings:'SOFT' 100,'WONK' 1}
+.stat-label{display:block;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--brass);margin:.45rem 0 .35rem}
+.stat p{margin:0;color:var(--foam);font-size:.92rem;line-height:1.45}
+.hub-toggle{margin:0 0 2.2rem}
+.hub-toggle>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:.5rem;color:var(--rose);font-size:.92rem;padding:.35rem .9rem;border:1px solid var(--grain);border-radius:999px}
+.hub-toggle>summary::-webkit-details-marker{display:none}
+.hub-toggle>summary::after{content:'+';color:var(--brass)}
+.hub-toggle[open]>summary::after{content:'−'}
+.hub-toggle[open]>summary{margin-bottom:1.1rem}
+.hub-toggle .hubmap{margin-bottom:0}
+.hubmap{background:var(--walnut);border:1px solid var(--grain);border-radius:20px;padding:1.5rem;margin-bottom:2rem}
+.hub-grid{display:grid;grid-template-columns:1fr 1.1fr 1fr;grid-template-rows:auto auto auto;gap:2.2rem 2.6rem;align-items:center;position:relative}
+.node{background:var(--roast);border:1px solid var(--grain);border-radius:14px;padding:.8rem 1rem;text-align:center;position:relative;z-index:1}
+.node strong{display:block;font-family:var(--serif);font-weight:500;font-size:1.05rem}
+.node span{font-size:.82rem;color:var(--foam)}
+.node.lc{border-color:var(--rose-deep)}
+.node.py{border-color:var(--sage-deep)}
+.hub{grid-column:2;grid-row:2;border:1.5px solid var(--brass);padding:1.2rem 1rem}
+.hub strong{font-size:1.3rem}
+.n-top{grid-column:2;grid-row:1}.n-left{grid-column:1;grid-row:2}.n-right{grid-column:3;grid-row:2}.n-bottom{grid-column:2;grid-row:3}
+.n-top::after,.n-bottom::before{content:'';position:absolute;left:50%;height:2.2rem;border-left:2px solid var(--py,var(--sage-deep))}
+.n-top::after{top:100%;border-left-color:var(--rose-deep)}
+.n-bottom::before{bottom:100%}
+.n-left::after,.n-right::before{content:'';position:absolute;top:50%;width:2.6rem;border-top:2px solid var(--sage-deep)}
+.n-left::after{left:100%}.n-right::before{right:100%}
+.legend{display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;margin:1.4rem 0 .9rem;font-size:.88rem;color:var(--foam)}
+.legend i{display:inline-block;width:22px;border-top:2px solid;vertical-align:middle;margin-right:.45rem}
+.hub-base{margin:0;border:1px dashed var(--sage-deep);border-radius:14px;padding:.7rem 1rem;text-align:center;color:var(--sage);font-size:.92rem}
+@media (max-width:760px){.hub-grid{grid-template-columns:1fr;gap:1.2rem}.hub,.n-top,.n-left,.n-right,.n-bottom{grid-column:1;grid-row:auto}.n-top::after,.n-bottom::before,.n-left::after,.n-right::before{display:none}}
+.wlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.8rem 3rem}
+@media (max-width:760px){.wlist{grid-template-columns:1fr}}
+.wlist li{display:grid;grid-template-columns:2.6rem 1fr;gap:1rem;align-items:start}
+.wicon{width:2.6rem;height:2.6rem;border-radius:50%;display:grid;place-items:center;color:var(--sage);border:1.5px solid var(--sage-deep)}
+.wlist li.lc .wicon{color:var(--rose);border-color:var(--rose-deep)}
+.wicon svg{width:1.25rem;height:1.25rem}
+.wlist h3{font-size:1.2rem;margin:.15rem 0 .3rem}
+.wlist p{margin:0;color:var(--foam);font-size:.95rem}
+.wlist .wtools{margin-top:.35rem;font-size:.85rem;color:var(--sage)}
+.wlist li.lc .wtools{color:var(--rose)}
+.group-h{font-family:var(--serif);font-size:1.25rem;margin:1.8rem 0 .2rem;display:flex;align-items:center;gap:.6rem}
+.group-h i{width:22px;border-top:2px solid;display:inline-block}
+.group-sub{color:var(--foam);font-size:.92rem;margin:0 0 .6rem}
+.roles{max-width:56rem;border-top:1px solid var(--grain)}
+.role{border-bottom:1px solid var(--grain)}
+.role summary{list-style:none;display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center;padding:.9rem 0;cursor:pointer}
+.role summary::-webkit-details-marker{display:none}
+.role summary strong{font-family:var(--serif);font-weight:400;font-size:1.15rem;display:block}
+.role summary span{color:var(--foam)}
+.role .tog{color:var(--brass);font-size:1.3rem}
+.role[open] .tog{transform:rotate(45deg)}
+.role-more{padding:0 0 1.1rem;color:var(--foam);max-width:66ch}
+.role-more p{margin:0 0 .35rem}
+.role-more .tools{color:var(--sage);font-size:.9rem}
+
+
+.project{display:grid;gap:2rem}
+.project-top{display:grid;grid-template-columns:1.4fr auto;gap:2rem;align-items:end}
+@media (max-width:860px){.project-top{grid-template-columns:1fr}.reel{width:100%!important}}
+.project h3{font-size:1.8rem}
+.tag{font-size:.78rem;padding:.15rem .55rem;border-radius:999px;background:rgba(163,188,152,.15);color:var(--sage);border:1px solid var(--sage-deep);margin-left:.6rem;vertical-align:middle;font-family:var(--sans)}
+.stack{color:var(--sage);font-size:.9rem;margin:.5rem 0 1rem}
+.project p.desc{color:var(--foam);margin:0 0 1.4rem}
+.links{display:flex;gap:.75rem;flex-wrap:wrap}
+.pflow{list-style:none;margin:0 auto;padding:0;display:flex;align-items:stretch;gap:0;max-width:880px;width:100%;counter-reset:s}
+.pflow li{flex:1;min-width:0;position:relative;text-align:center;padding:.7rem .5rem;background:var(--walnut);border:1px solid var(--grain);border-radius:12px;display:grid;gap:.15rem}
+.pflow li+li{margin-left:1.6rem}
+.pflow li+li::before{content:'→';position:absolute;left:-1.35rem;top:50%;transform:translateY(-50%);color:var(--brass);font-size:1.1rem}
+.pflow li:last-child{border-color:var(--sage-deep)}
+.pflow strong{font-family:var(--serif);font-weight:500;font-size:1rem;color:var(--milk)}
+.pflow span{font-size:.8rem;color:var(--foam);line-height:1.3}
+@media (max-width:760px){.pflow{flex-direction:column;gap:1.4rem}.pflow li+li{margin-left:0}.pflow li+li::before{content:'↓';left:50%;top:-1.25rem;transform:translateX(-50%)}}
+.reel{position:relative;border:2px solid var(--brass);border-radius:26px;padding:12px;width:80%;max-width:880px;margin:0 auto!important;background:var(--walnut);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.reel video{display:block;width:100%;height:auto;border-radius:18px;aspect-ratio:1100/760;background:url(/img/budget-poster.png) center/cover no-repeat}
+.reel .hint{position:absolute;right:20px;bottom:20px;font-size:.75rem;background:rgba(42,29,25,.8);color:var(--milk);padding:.2rem .6rem;border-radius:999px;transition:opacity .3s}
+.reel.playing .hint{opacity:0}
+.reel figcaption{text-align:center;color:var(--foam);font-size:.9rem;margin-top:.8rem}
+
+
+.menu-board{background:var(--walnut);border:1px solid var(--grain);border-radius:20px;padding:clamp(1.5rem,4vw,2.5rem)}
+.menu-board h2{text-align:center;font-style:italic}
+.menu{margin:1.25rem auto 0;max-width:52rem}
+.menu-row{display:flex;align-items:baseline;gap:.75rem;padding:.45rem 0}
+.menu-row dt{font-family:var(--serif);font-size:1.1rem;white-space:nowrap}
+.menu-row dd{margin:0;color:var(--foam);text-align:right;flex:1;display:flex;gap:.75rem;align-items:baseline}
+.menu-row dd::before{content:'';flex:1;border-bottom:1.5px dotted var(--brass);min-width:1.5rem;transform:translateY(-.3rem)}
+@media (max-width:640px){.menu-row{flex-direction:column;gap:0}.menu-row dd{text-align:left}.menu-row dd::before{display:none}}
+.contact{text-align:left}
+.contact p{color:var(--foam);max-width:52ch;margin:0 0 1.4rem}
+.socials{display:flex;gap:.75rem;justify-content:flex-start;flex-wrap:wrap}
+.icon-btn{display:inline-flex;align-items:center;gap:.5rem}
+.icon-btn svg{width:1.1rem;height:1.1rem;flex:none}
+.contact .addr{font-size:.9rem;color:var(--foam);margin-top:.75rem}
 </style>
