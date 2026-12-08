@@ -135,30 +135,12 @@ const menu = [
     <div class="wrap">
       <h2>How the data flows</h2>
       <p class="prose muted">
-        Data is loaded first and transformed inside the warehouse (ELT), the same pattern I use at work.
+        Data is loaded first and transformed inside the warehouse (ELT). At work I build both ELT and ETL pipelines, depending on the source.
       </p>
 
-      <div class="flow" role="img" aria-label="Banks, cards and brokerages through SimpleFIN, plus Amazon's order history export, are extracted by Python into a Snowflake warehouse, where dbt builds raw, staging and mart tables with tests. The tables are exported to a private dashboard on Cloudflare. Category fixes made on the dashboard are saved to Cloudflare D1 and merged into the next build. GitHub Actions runs everything every morning.">
-        <div class="flow-group">
-          <p class="flow-title">Where the data comes from</p>
-          <span class="chip">Banks, cards and brokerages (SimpleFIN)</span>
-          <span class="chip">Amazon order history export</span>
-        </div>
-        <div class="flow-link"><span>Python extract and load</span></div>
-        <div class="flow-hub">
-          <strong>Warehouse</strong>
-          <span>Snowflake: raw → staging → marts, built and tested by dbt</span>
-        </div>
-        <div class="flow-link"><span>Export and build</span></div>
-        <div class="flow-group">
-          <p class="flow-title">Where it shows up</p>
-          <span class="chip">Private dashboard, behind a login</span>
-          <span class="chip">Goals and cash-flow forecast</span>
-          <span class="chip">Retirement projections</span>
-        </div>
-        <p class="flow-note">Category fixes I make on the dashboard are saved to a small cloud database and folded into the next build.</p>
-        <p class="flow-base">Runs every morning on a schedule. If any of the 110 data checks fails, nothing is published.</p>
-      </div>
+      <ol class="pflow" aria-label="How the data flows: sources, extract and load, warehouse, transform and test, dashboard"><li><span class="step-n">1</span><strong>Sources</strong><span>Banks, cards and brokerages (SimpleFIN), plus Amazon order history</span></li><li><span class="step-n">2</span><strong>Extract and load</strong><span>Python and Prefect every morning; files staged in AWS S3</span></li><li><span class="step-n">3</span><strong>Warehouse</strong><span>Raw tables in Snowflake, kept exactly as received</span></li><li><span class="step-n">4</span><strong>Transform and test</strong><span>dbt builds staging and mart tables, with 110 data checks</span></li><li class="end"><span class="step-n">5</span><strong>Dashboard</strong><span>Private, behind a login: spending, goals, cash flow and retirement</span></li></ol>
+      <p class="pflow-note">Category fixes I make on the dashboard are saved to a small cloud database and folded into the next build.</p>
+      <p class="pflow-base">Runs every morning on a schedule. If any of the 110 data checks fails, nothing is published.</p>
 
       <div class="roles">
         {parts.map((w) => (
@@ -244,6 +226,23 @@ const menu = [
 </Base>
 
 <style>
+  /* how the data flows: numbered steps with arrows, like the homepage strip */
+  .pflow { list-style: none; margin: 2rem 0 0; padding: 0; display: flex; align-items: stretch; }
+  .pflow li { flex: 1; min-width: 0; position: relative; padding: 1rem .9rem; background: var(--walnut); border: 1px solid var(--grain); border-radius: 14px; display: grid; gap: .3rem; align-content: start; }
+  .pflow li + li { margin-left: 1.9rem; }
+  .pflow li + li::before { content: '→'; position: absolute; left: -1.55rem; top: 50%; transform: translateY(-50%); color: var(--brass); font-size: 1.15rem; }
+  .pflow li.end { border-color: var(--sage-deep); }
+  .pflow .step-n { font-size: .75rem; letter-spacing: .1em; color: var(--brass); }
+  .pflow strong { font-family: var(--serif); font-weight: 500; font-size: 1.1rem; color: var(--milk); }
+  .pflow span:last-child { font-size: .88rem; color: var(--foam); line-height: 1.4; }
+  .pflow-note { margin: 1.25rem 0 .75rem; text-align: center; color: var(--foam); font-size: .92rem; }
+  .pflow-base { margin: 0 0 2rem; border: 1px dashed var(--sage-deep); border-radius: 14px; padding: .75rem 1rem; text-align: center; color: var(--sage); font-size: .95rem; }
+  @media (max-width: 860px) {
+    .pflow { flex-direction: column; gap: 1.6rem; }
+    .pflow li + li { margin-left: 0; }
+    .pflow li + li::before { content: '↓'; left: 50%; top: -1.45rem; transform: translateX(-50%); }
+  }
+
   .head-actions { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1.75rem; }
   .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; padding-bottom: clamp(2.5rem, 6vw, 4.5rem); }
   .hero-shot { display: block; text-decoration: none; animation: rise-in .9s ease-out both; }
@@ -256,42 +255,7 @@ const menu = [
   .why { border-top: 0; padding-top: 1rem; }
   .why .prose { font-size: 1.1rem; color: var(--foam); }
 
-  /* how the data flows (same pieces as the home page's "What I do at work") */
-  .flow {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 7.5rem minmax(0, .8fr) 7.5rem minmax(0, 1fr);
-    align-items: center;
-    gap: .75rem 0;
-    margin: 2.5rem 0 2.75rem;
-  }
-  .flow-group {
-    background: var(--walnut);
-    border: 1px solid var(--grain);
-    border-radius: 18px;
-    padding: 1.1rem 1.2rem 1.2rem;
-    display: flex; flex-wrap: wrap; gap: .45rem;
-    align-content: flex-start;
-  }
-  .flow-title { flex-basis: 100%; margin: 0 0 .35rem; font-family: var(--serif); font-size: 1.1rem; }
   .chip { font-size: .85rem; padding: .2rem .65rem; border-radius: 999px; background: var(--roast); color: var(--foam); border: 1px solid var(--grain); }
-  .flow-hub {
-    background: var(--rose); color: var(--roast);
-    border-radius: 999px 999px 22px 22px;
-    padding: 2rem 1rem 1.4rem;
-    text-align: center; display: grid; gap: .2rem;
-  }
-  .flow-hub strong { font-family: var(--serif); font-weight: 500; font-size: 1.35rem; }
-  .flow-hub span { font-size: .85rem; line-height: 1.3; }
-  .flow-link { position: relative; height: 3rem; }
-  .flow-link::before { content: ''; position: absolute; left: 10px; right: 10px; top: 50%; border-top: 1.5px solid var(--brass); }
-  .flow-link::after {
-    content: ''; position: absolute; inset: calc(50% - 5px) 0 auto 0; height: 10px;
-    background: linear-gradient(-45deg, transparent 50%, var(--brass) 50%) right / 10px 10px no-repeat;
-    clip-path: polygon(100% 50%, calc(100% - 10px) 0, calc(100% - 10px) 100%);
-  }
-  .flow-link span { position: absolute; bottom: calc(50% + 6px); left: 0; right: 0; text-align: center; font-size: .78rem; line-height: 1.2; color: var(--brass); }
-  .flow-note { grid-column: 1 / -1; margin: .5rem 0 0; text-align: center; color: var(--foam); font-size: .92rem; }
-  .flow-base { grid-column: 1 / -1; margin: 0; border: 1px dashed var(--sage-deep); border-radius: 14px; padding: .75rem 1rem; text-align: center; color: var(--sage); font-size: .95rem; }
 
   /* the parts, one line each, details on tap */
   .roles { max-width: 56rem; border-top: 1px solid var(--grain); }
@@ -334,13 +298,6 @@ const menu = [
   .status-list .tag { justify-self: start; }
 
   @media (max-width: 760px) {
-    .flow { grid-template-columns: 1fr; gap: 0; }
-    .flow-link { height: 3.25rem; }
-    .flow-link::before { left: 50%; right: auto; top: 8px; bottom: 8px; border-top: 0; border-left: 1.5px solid var(--brass); }
-    .flow-link::after { display: none; }
-    .flow-link span { bottom: auto; top: 50%; transform: translateY(-50%); left: calc(50% + .75rem); text-align: left; }
-    .flow-hub { border-radius: 22px; padding: 1.25rem 1rem; }
-    .flow-note { margin: 1rem 0 .75rem; }
     .role-more { padding-left: 0; }
     .hero { grid-template-columns: 1fr; }
     .menu-row { flex-wrap: wrap; gap: .1rem; }
